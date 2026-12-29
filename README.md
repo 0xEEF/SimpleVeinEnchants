@@ -3,11 +3,13 @@ Very simple veinmining enchants for ores (Veinmine), trees (Lumberjack) and crop
 
 ## WARNING: Made with AI (cuz idk how to use Java)
 
-I am a random dev, and you should really not trust random stuff you find on the Internet. Take a look at the source code which is only a few hundred lines long. (click on the GitHub "view source" link on the side). And if you prefer, compile the project yourself with `mvn clean package` (requires Java JDK 21+ and Maven installed).
+I am a random dev, and you should really not trust random stuff you find on the Internet. Take a look at the source code which is only a few hundred lines long. (click on the GitHub "view source" link on the side). And if you prefer, compile the project yourself with `mvn clean package` (requires Java JDK 25+ and Maven installed).
 
 ## Docs
 
 ### Compatibility
+
+Works on Paper and Folia 26.1.2 and newer (requires Java 25). A single jar covers the whole 26.1.x-26.4.x range.
 
 Doesn't require any other plugin.
 However if you use Geyser, Bedrock players won't be able to combine any item (tools or books) with the anvil, as Minecraft Bedrock has a client-side check for valid anvil combinations that cannot be altered.
