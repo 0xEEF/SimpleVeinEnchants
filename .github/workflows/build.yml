@@ -1,0 +1,50 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*', '[0-9]*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build plugin jar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B package
+
+      - name: Verify jar contents
+        run: |
+          JAR=$(find target -maxdepth 1 -name 'SimpleVeinEnchants-*.jar' -print -quit)
+          test -n "$JAR"
+          echo "Built: $JAR"
+          unzip -l "$JAR" | grep -q 'paper-plugin.yml'
+          unzip -l "$JAR" | grep -q 'dev/xeaf/simpleveinenchants/SimpleVeinEnchants.class'
+          unzip -l "$JAR" | grep -q 'dev/xeaf/simpleveinenchants/SimpleVeinEnchantsBootstrap.class'
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: SimpleVeinEnchants
+          path: target/SimpleVeinEnchants-*.jar
+          if-no-files-found: error
